@@ -1,0 +1,61 @@
+[project]
+name = "whisper-streaming-no-vad"
+version = "0.1.0"
+description = "Streaming speech recognition with faster-whisper, where the client decides where each segment ends"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Amit Chavan" }]
+keywords = ["whisper", "faster-whisper", "speech-recognition", "asr", "streaming", "websocket", "voice-ai"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic-settings>=2.6",
+]
+
+[project.urls]
+Repository = "https://github.com/nerdyator/whisper-streaming-no-vad"
+Issues = "https://github.com/nerdyator/whisper-streaming-no-vad/issues"
+
+[project.optional-dependencies]
+# Installed in the container images. Not needed for the unit tests.
+inference = ["faster-whisper>=1.1"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+    "pyright>=1.1.390",
+    "httpx2>=2.16.0",
+    "numpy>=2.5.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/whisper_streaming_no_vad"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "S", "RUF"]
+ignore = ["S101"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "strict"
